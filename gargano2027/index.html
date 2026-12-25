@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E5A6B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Gargano 2027</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<style>
+:root{--sea:#0E5A6B;--sea2:#1B8A9C;--sand:#F6EFE3;--card:#FFFFFF;--ink:#1F2A30;--mute:#6B7780;--sun:#F2A541;--terra:#D9633B;--ok:#2E8B57;--line:#E6DCCB;--chip:#EFE5D3}
+@media(prefers-color-scheme:dark){:root{--sand:#0F1A1E;--card:#18262B;--ink:#EDE6DA;--mute:#93A1A8;--line:#27383E;--chip:#22343A;--sea:#12708A}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header.hero{background:linear-gradient(#0E5A6B,#1B8A9C);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 0;position:relative;overflow:hidden}
+header.hero h1{margin:0;font-size:1.5rem;letter-spacing:.3px}
+header.hero p{margin:2px 0 0;opacity:.85;font-size:.85rem}
+.hero svg{display:block;width:100%;height:84px;margin-top:-6px}
+.gear{position:absolute;right:10px;top:calc(8px + env(safe-area-inset-top));background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:50%;width:38px;height:38px;font-size:1.1rem}
+main{padding:14px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.card h2{margin:0 0 8px;font-size:1.05rem}
+.muted{color:var(--mute);font-size:.85rem}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{flex:1;border:0;background:none;color:var(--mute);font-size:.68rem;padding:6px 0;border-radius:12px}
+.tabs button span{display:block;font-size:1.35rem;line-height:1.1}
+.tabs button.on{color:var(--sea);font-weight:700;background:var(--chip)}
+.cd{display:flex;gap:8px;margin:10px 0}
+.cd div{flex:1;background:var(--chip);border-radius:14px;text-align:center;padding:10px 2px}
+.cd b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.cd small{color:var(--mute);font-size:.7rem}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:3px;margin-bottom:8px}
+.seg button{flex:1;border:0;background:none;padding:8px 4px;border-radius:10px;color:var(--ink);font-size:.9rem}
+.seg button.on{background:var(--sea);color:#fff;font-weight:600}
+.btn{border:0;background:var(--terra);color:#fff;border-radius:12px;padding:10px 14px;font-size:.95rem;font-weight:600}
+.btn.alt{background:var(--chip);color:var(--ink)}
+.btn.sm{padding:6px 10px;font-size:.8rem}
+.warn{background:#FFF1D6;color:#6A4600;border-radius:12px;padding:10px;font-size:.88rem;margin-bottom:12px}
+@media(prefers-color-scheme:dark){.warn{background:#3A2E12;color:#F2D49A}}
+.bar{height:10px;background:var(--chip);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sea2),var(--sun));border-radius:6px;transition:width .3s}
+.chip{display:inline-block;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:20px;padding:5px 11px;font-size:.82rem;margin:2px 3px 2px 0}
+.chip.on{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600}
+.quest{display:flex;gap:10px;align-items:flex-start}
+.quest .em{font-size:1.8rem}
+.quest.done{opacity:.95;border-color:var(--ok)}
+.pts{float:right;background:var(--sun);color:#3a2600;border-radius:10px;padding:1px 8px;font-size:.78rem;font-weight:700}
+.lb{display:flex;gap:8px}
+.lb div{flex:1;text-align:center;background:var(--chip);border-radius:14px;padding:8px 2px}
+.lb b{display:block;font-size:1.3rem}
+.lb .first{outline:2px solid var(--sun)}
+label{display:block;font-size:.8rem;color:var(--mute);margin-top:8px}
+input,select,textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--sand);color:var(--ink)}
+textarea{min-height:60px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item input{width:22px;height:22px;flex:none}
+.item .kg{margin-left:auto;color:var(--mute);font-size:.8rem;white-space:nowrap}
+.item.chk span{text-decoration:line-through;opacity:.5}
+.flash{perspective:900px;min-height:170px}
+.flash .face{background:linear-gradient(135deg,var(--sea),var(--sea2));color:#fff;border-radius:20px;padding:26px 16px;text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.flash .face.back{background:linear-gradient(135deg,var(--terra),var(--sun));color:#2b1500}
+.flash .big{font-size:1.4rem;font-weight:700}
+.stage{border-left:4px solid var(--sea2);padding:2px 0 2px 10px;margin:8px 0}
+dialog{border:0;border-radius:18px;padding:16px;width:min(92vw,420px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dice{font-size:2.6rem;display:inline-block}
+.rolling{animation:spin .6s}
+@keyframes spin{to{transform:rotate(720deg)}}
+a{color:var(--sea2)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>Gargano 2027 🚐</h1>
+  <p id="sub">Spiaggia Lunga bei Vieste · mit dem Pössl</p>
+  <button class="gear" data-act="settings" aria-label="Einstellungen">⚙️</button>
+  <svg viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="330" cy="30" r="22" fill="#F2A541"/>
+    <path d="M0 58q25-14 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0v26H0z" fill="#12708A"/>
+    <path d="M0 68q25-12 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0v16H0z" fill="#F6EFE3" class="wave"/>
+    <g transform="translate(70,22)"><rect x="8" y="2" width="40" height="9" rx="3" fill="#D9633B"/><rect x="0" y="10" width="78" height="30" rx="9" fill="#fff"/><rect x="52" y="15" width="18" height="12" rx="3" fill="#0E5A6B"/><rect x="10" y="16" width="30" height="10" rx="3" fill="#9fd3dc"/><circle cx="16" cy="42" r="7" fill="#222"/><circle cx="62" cy="42" r="7" fill="#222"/></g>
+  </svg>
+</header>
+<main id="view"></main>
+<nav class="tabs" id="tabs"></nav>
+<dialog id="dlg"></dialog>
+
+<script>
+'use strict';
+/* ====== Daten ====== */
+const TRIPS={
+  pfingsten:{name:'Pfingsten',emoji:'🌊',start:'2027-05-18',end:'2027-05-28',note:'Niklas hat ab 31.05. Kolloquium: spätestens am Fr 28.05. zurück sein!'},
+  sommer:{name:'Sommer',emoji:'☀️',start:'2027-08-15',end:'2027-09-05',note:'ca. 15.08., rund 3 Wochen (Datum noch offen)'}
+};
+const TABS=[['start','🏠','Start'],['route','🛣️','Route'],['pack','🧳','Packen'],['quest','🏆','Quest'],['log','📓','Bordbuch'],['ciao','🇮🇹','Ciao']];
+
+// Entfernung ab München in km (ca., vor Abfahrt im Navi prüfen)
+const STOPS=[
+  ['Brenner',200,'Brennerpass+Mautstation'],['Trento',340,'Trento'],['Verona',430,'Verona'],
+  ['Modena',540,'Modena'],['Bologna',590,'Bologna'],['Rimini',700,'Rimini'],
+  ['Ancona',810,'Ancona'],['Pescara',940,'Pescara'],['Vieste',1170,'Camping+Spiaggia+Lunga+Vieste']
+];
+const CITIES={
+  verona:{n:'Verona',km:430,why:'Arena, Altstadt, Piazza Erbe'},
+  bologna:{n:'Bologna',km:590,why:'Portici, Türme, Tortellini'},
+  ravenna:{n:'Ravenna',km:690,why:'Mosaike, kleine Altstadt (ca. 40 km Umweg)'},
+  none:{n:'Ohne Stadtstopp',km:1170,why:'Durchfahrt, nur mit Fahrerwechsel sinnvoll'}
+};
+
+const QUESTS=[
+ ['pizza','🍕','Pizza am Umbra Mare essen',10,'Essen'],
+ ['fisch','🐟','Frischen Fisch beim Fischhändler holen (nur Bargeld!)',15,'Essen'],
+ ['obst','🍑','Orto Frutta: Obst & Gemüse für drei Tage',5,'Essen'],
+ ['gelato','🍦','Drei verschiedene Eissorten durchprobiert',10,'Essen'],
+ ['orecchiette','🍝','Orecchiette essen (die Ohr-Nudeln aus Apulien)',10,'Essen'],
+ ['spremuta','🍊','Eine „Spremuta“ bestellen (frisch gepresster Saft)',5,'Essen'],
+ ['espresso','☕','Espresso im Stehen an der Bar trinken',5,'Essen'],
+ ['sunrise','🌅','Sonnenaufgang überm Meer anschauen',15,'Natur'],
+ ['bad','🌊','Erster Sprung ins Meer an der Spiaggia Lunga',5,'Natur'],
+ ['pizzomunno','🗿','Den Pizzomunno-Felsen in Vieste besuchen',10,'Natur'],
+ ['trabucco','🎣','Einen Trabucco (Fischerei-Gerüst) finden',10,'Natur'],
+ ['grotte','⛵','Bootstour zu den Meeresgrotten',20,'Natur'],
+ ['umbra','🌲','Foresta Umbra: Wanderung oder Radtour im Buchenwald',20,'Natur'],
+ ['santangelo','⛰️','Monte Sant’Angelo (UNESCO-Welterbe) besuchen',15,'Natur'],
+ ['tremiti','🏝️','Tagesausflug zu den Tremiti-Inseln',25,'Natur'],
+ ['sterne','✨','10 Minuten Sternenhimmel, ganz ohne Handy',10,'Natur'],
+ ['dach','🏕️','Frühstück bei offenem Aufstelldach',5,'Camper'],
+ ['markise','🌤️','Markise raus, Abendessen draußen',5,'Camper'],
+ ['rad','🚴','Radtour mit allen vier Rädern',15,'Camper'],
+ ['stadt','🏛️','Stadt auf der Hin- oder Rückfahrt erkunden',10,'Camper'],
+ ['it3','🗣️','Drei Sätze auf Italienisch bestellen, ohne Englisch',10,'Familie'],
+ ['karten','🃏','Abends Kartenturnier',5,'Familie'],
+ ['schatz','🐚','Strandschatz gefunden (Stein, Muschel, Glas)',5,'Familie'],
+ ['postkarte','✉️','Postkarte nach Hause geschrieben',5,'Familie']
+];
+
+const PACK={
+ 'Dokumente':[['Ausweise / Pässe',0],['Krankenkarte (EHIC)',0],['Führerschein',0],['Zulassung & Versicherungsnachweis',0],['Telepass-Gerät',0],['Campingplatz-Buchung',0],['Bargeld (Fischhändler!)',0]],
+ 'Camper-Technik':[['CEE-Kabel 25 m',3.5],['Adapter-Set Strom Italien',0.5],['Auffahrkeile',2],['Wasserschlauch + Adapter',2],['Gasflasche (Los-Fahr-Paket) prüfen',10],['Warnweste, Warndreieck, Verbandkasten',3],['Starthilfekabel',2],['Mini-Werkzeug, Tape, Kabelbinder',3.5],['Kopflampe / Taschenlampe',0.3]],
+ 'Küche':[['Espressokocher',0.5],['Töpfe & Pfanne',3],['Geschirr & Besteck (4)',3],['Öl, Salz, Gewürze',2],['Grillplatte',4],['Spülset, Küchentücher',1.5]],
+ 'Strand':[['Handtücher',2.5],['Sonnencreme',1],['Sonnenbrillen',0.3],['Badesachen',1],['Sonnensegel / Strandmuschel',5],['Schnorchel-Sets',2],['Boule / Strandspiele',2],['Kühltasche',3]],
+ 'Räder':[['Helme',2.5],['Schloss',2],['Pumpe & Flickzeug',1.5],['Trinkflaschen',1],['Radkleidung',2]],
+ 'Camp-Komfort':[['Campingstühle (4)',10],['Tisch',4],['Outdoor-Teppich',3],['Lichterkette',0.3],['Kartenspiele',0.5],['Bordbuch, Stift, Klebestift',0.8],['Bücher / E-Reader',0.5]],
+ 'Kleidung & Hygiene':[['Kleidung (4 Taschen)',24],['Regenjacken',2],['Bettwäsche',6],['Hygiene & Reiseapotheke',3],['Mückenschutz, Zeckenzange',0.5]]
+};
+
+const PHRASES=[
+ ['Buongiorno!','Guten Morgen! / Guten Tag!'],['Un caffè, per favore.','Einen Kaffee, bitte.'],['Due gelati, per favore.','Zwei Eis, bitte.'],
+ ['Dov’è la spiaggia?','Wo ist der Strand?'],['Il conto, per favore.','Die Rechnung, bitte.'],['Quanto costa?','Was kostet das?'],
+ ['Siamo in quattro.','Wir sind zu viert.'],['Avete un posto per un camper?','Habt ihr einen Platz für ein Wohnmobil?'],
+ ['Il pieno, per favore.','Volltanken, bitte.'],['Il pesce è fresco?','Ist der Fisch frisch?'],['Un chilo di pomodori, per favore.','Ein Kilo Tomaten, bitte.'],
+ ['Posso pagare con la carta?','Kann ich mit Karte zahlen?'],['Solo contanti?','Nur Bargeld?'],['Che bel mare!','Was für ein schönes Meer!'],
+ ['Scusi, non parlo bene l’italiano.','Entschuldigung, ich spreche nicht gut Italienisch.'],['Mi può aiutare?','Können Sie mir helfen?'],
+ ['Buonanotte!','Gute Nacht!'],['A che ora apre?','Wann öffnet ihr?'],['Un tavolo per quattro, per favore.','Einen Tisch für vier, bitte.'],
+ ['Acqua naturale o frizzante?','Stilles oder sprudelndes Wasser?'],['Grazie mille!','Tausend Dank!'],
+ ['Dove posso scaricare le acque?','Wo kann ich das Abwasser entleeren?'],['Che cosa consiglia?','Was empfehlen Sie?'],
+ ['Una margherita e una diavola, per favore.','Eine Margherita und eine Diavola, bitte.'],['Che bello!','Wie schön!'],['Arrivederci e a presto!','Auf Wiedersehen und bis bald!']
+];
+
+const WEATHER=['☀️','⛅','☁️','🌧️','⛈️','🌬️'];
+const MOODS=['😩','😐','🙂','😄','🤩'];
+
+/* ====== State ====== */
+const DEF={people:['Alex','Christine','Jonas','Niklas'],trip:'pfingsten',tab:'start',quest:{},qcat:'Alle',packed:{},custom:[],cards:{},log:[],
+ dir:'hin',city:'bologna',
+ calc:{km:1170,l100:11,pDE:1.75,pAT:1.65,pIT:1.85,brenner:12,vignette:12.4,itToll:70,classF:1.3,tele:10,round:true},
+ bud:{base:719,pw:75,bikes:70,water:40}};
+let S;
+function load(){let raw=null;try{raw=JSON.parse(localStorage.getItem('g27'))}catch(e){}
+  S=Object.assign({},DEF,raw||{});S.calc=Object.assign({},DEF.calc,(raw||{}).calc);S.bud=Object.assign({},DEF.bud,(raw||{}).bud)}
+function save(){try{localStorage.setItem('g27',JSON.stringify(S))}catch(e){}}
+load();
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const num=(n,d=0)=>n.toLocaleString('de-DE',{maximumFractionDigits:d,minimumFractionDigits:d});
+const maps=q=>'https://www.google.com/maps/search/?api=1&query='+q;
+
+/* ====== Start ====== */
+let tick=null;
+function tripState(id){const t=TRIPS[id],now=new Date(),a=new Date(t.start+'T08:00:00'),b=new Date(t.end+'T23:59:59');
+  return {t,a,b,now,state:now<a?'vor':now>b?'nach':'mitten'}}
+function startView(){
+  const T=tripState(S.trip),days=Math.round((new Date(T.t.end)-new Date(T.t.start))/864e5)+1;
+  const day=(new Date()).getDate()+(new Date()).getMonth()*31;
+  const ph=PHRASES[day%PHRASES.length];
+  const beach=S.trip==='pfingsten'?days-4:days-4;
+  let h=`<div class="card"><div class="seg">`+Object.entries(TRIPS).map(([k,v])=>`<button class="${k===S.trip?'on':''}" data-act="trip" data-v="${k}">${v.emoji} ${v.name}</button>`).join('')+`</div>
+   <div class="muted">${fmtD(T.t.start)} – ${fmtD(T.t.end)} · ${days} Tage</div>`;
+  if(T.state==='vor')h+=`<div class="cd" id="cd"></div>`;
+  else if(T.state==='mitten'){const d=Math.floor((T.now-T.a)/864e5)+1;h+=`<h2 style="margin-top:10px">Tag ${d} von ${days} – ciao Gargano! 🎉</h2>`}
+  else h+=`<h2 style="margin-top:10px">Dieser Urlaub ist vorbei. Bis zum nächsten! 🌅</h2>`;
+  h+=`<div class="muted">Mit zwei Fahrtagen pro Richtung bleiben ca. <b>${beach} Strandtage</b>.</div></div>`;
+  if(S.trip==='pfingsten')h+=`<div class="warn">⚠️ ${esc(T.t.note)}</div>`;
+  else h+=`<div class="warn">📅 ${esc(T.t.note)}</div>`;
+  h+=`<div class="card"><h2>🎲 Was machen wir heute?</h2><div id="dice" class="muted">Würfel drücken, wir losen eine offene Quest.</div><p><button class="btn" data-act="dice"><span class="dice" id="dd">🎲</span> Würfeln</button></p></div>
+  <div class="card"><h2>🇮🇹 Wort des Tages</h2><div style="font-size:1.25rem;font-weight:700">${esc(ph[0])}</div><div class="muted">${esc(ph[1])}</div><p><button class="btn alt sm" data-act="speak" data-v="${esc(ph[0])}">🔊 Anhören</button> <button class="btn alt sm" data-act="tab" data-v="ciao">Karten üben</button></p></div>`;
+  const q=questStats();
+  h+=`<div class="card"><h2>🏆 Familien-Quest</h2><div class="bar"><i style="width:${q.pct}%"></i></div><div class="muted" style="margin-top:6px">${q.done} von ${QUESTS.length} Quests von mindestens einem geschafft</div></div>
+  <div class="card"><h2>🚐 Camper-Stand</h2><div class="muted">Pössl Summit Shine 600 · Auslieferung ab 25.01.2027. Bis dahin: planen, packen, Italienisch lernen.</div></div>`;
+  return h;
+}
+function fmtD(s){const d=new Date(s+'T12:00:00');return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})}
+function startTick(){clearInterval(tick);const el=$('#cd');if(!el)return;const T=tripState(S.trip);
+  const f=()=>{const el=$('#cd');if(!el){clearInterval(tick);return}let s=Math.max(0,Math.floor((T.a-new Date())/1000));
+    const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+    el.innerHTML=[[d,'Tage'],[h,'Std'],[m,'Min'],[s,'Sek']].map(x=>`<div><b>${String(x[0]).padStart(2,'0')}</b><small>${x[1]}</small></div>`).join('')};
+  f();tick=setInterval(f,1000)}
+
+/* ====== Route ====== */
+function stageInfo(km){const h=km/80;return `${num(km)} km · ca. ${num(Math.floor(h))}:${String(Math.round((h%1)*60)).padStart(2,'0')} h`}
+function routeView(){
+  const c=S.calc,city=CITIES[S.city],total=c.km,hin=S.dir==='hin';
+  let st='';
+  if(S.city==='none')st=`<div class="stage"><b>Tag 1</b><br>München ${hin?'→':'←'} Vieste<br><span class="muted">${stageInfo(total)}</span></div>`;
+  else{const a=city.km,b=total-a;const w=(k)=>k/80>8?' ⚠️ über 8 Stunden Fahrt':'';
+    st=`<div class="stage"><b>Tag 1</b> · ${hin?'München → '+city.n:'Vieste → '+city.n}<br><span class="muted">${stageInfo(hin?a:b)}${w(hin?a:b)}</span></div>
+    <div class="stage"><b>Tag 2</b> · ${hin?city.n+' → Vieste':city.n+' → München'}<br><span class="muted">${stageInfo(hin?b:a)}${w(hin?b:a)}</span></div>
+    <div class="muted">Stadt: ${esc(city.why)}. Tipp: Stellplatz am Vorabend reservieren.</div>`}
+  const opts=Object.entries(CITIES).map(([k,v])=>`<option value="${k}" ${k===S.city?'selected':''}>${v.n}</option>`).join('');
+  const stops=STOPS.map(s=>`<div class="item"><span>📍 <a href="${maps(s[2])}" target="_blank" rel="noopener">${s[0]}</a></span><span class="kg">${s[1]} km</span></div>`).join('');
+  return `<div class="card"><h2>🛣️ Etappen mit dem Camper</h2>
+   <div class="seg"><button class="${hin?'on':''}" data-act="dir" data-v="hin">Hinfahrt</button><button class="${!hin?'on':''}" data-act="dir" data-v="rueck">Rückfahrt</button></div>
+   <label>Stadtstopp</label><select data-bind="city">${opts}</select>
+   <div style="margin-top:8px">${st}</div>
+   <div class="muted">Rechnung mit 80 km/h Schnitt, Entfernungen ca. – bitte vor der Abfahrt im Navi prüfen. Die alte App fuhr noch eine Nachtfahrt in einem Rutsch; mit 3,5 t und zwei Fahrern geht das, mit uns wäre es zäh.</div></div>
+  <div class="card"><h2>⛽ Fahrtkosten</h2><div id="calc-out"></div>${calcInputs()}</div>
+  <div class="card"><h2>Orte unterwegs</h2>${stops}</div>`;
+}
+function calcInputs(){const c=S.calc;
+  const f=(k,l,step='0.01')=>`<div><label>${l}</label><input type="number" inputmode="decimal" step="${step}" data-calc="${k}" value="${c[k]}"></div>`;
+  return `<details><summary class="muted" style="margin-top:8px">Annahmen anpassen</summary>
+   <div class="row">${f('km','km (einfach)','1')}${f('l100','Diesel l/100 km','0.1')}</div>
+   <div class="row">${f('pDE','Diesel DE €/l')}${f('pAT','AT €/l')}${f('pIT','IT €/l')}</div>
+   <div class="row">${f('brenner','Brenner €/Richtung','0.1')}${f('vignette','AT-Vignette 10 Tage €','0.1')}</div>
+   <div class="row">${f('itToll','Italien-Maut Klasse A €/Richtung','1')}${f('classF','Faktor Klasse B','0.05')}</div>
+   ${f('tele','Telepass-Gebühr gesamt €','1')}
+   <label><input type="checkbox" style="width:auto" data-calcb="round" ${c.round?'checked':''}> Hin und zurück</label>
+   <p class="muted">Alles Schätzwerte: Preise stammen aus der alten App von 2025 bzw. sind Annahmen (Vignette dort 9,90 €, wirkt veraltet). Wohnmobil zählt in Italien vermutlich als Klasse B, Telepass Grab&amp;Go nimmt 1 €/Tag, max. 10 €/Monat.</p></details>`}
+function calcOut(){const c=S.calc,n=c.round?2:1,km=c.km*n,l=km*c.l100/100;
+  // Aufteilung grob: 1/6 DE, 1/6 AT, 2/3 IT
+  const fuel=l*(c.pDE/6+c.pAT/6+c.pIT*4/6);
+  const toll=c.brenner*n+c.vignette+c.itToll*c.classF*n+c.tele;
+  const tot=fuel+toll;
+  return `<div class="row"><div class="lb"><div><b>${eur(tot)}</b><small class="muted">gesamt</small></div></div><div class="lb"><div><b>${eur(tot/4)}</b><small class="muted">pro Person (4)</small></div></div></div>
+  <div class="muted" style="margin-top:6px">${num(km)} km · ca. ${num(l)} l Diesel (${eur(fuel)}) · Maut &amp; Gebühren ${eur(toll)}</div>`}
+
+/* ====== Packen ====== */
+function allItems(){const a=[];for(const [cat,items] of Object.entries(PACK))items.forEach((it,i)=>a.push({id:cat+'|'+i,cat,t:it[0],kg:it[1]}));
+  S.custom.forEach((it,i)=>a.push({id:'c|'+i,cat:'Eigene',t:it.t,kg:it.kg,custom:i}));return a}
+function budget(){const b=S.bud,items=allItems(),kg=items.reduce((s,i)=>s+i.kg,0);
+  const used=b.pw*4+b.bikes+b.water+kg;return {kg,used,left:b.base-used}}
+function packView(){
+  const items=allItems(),done=items.filter(i=>S.packed[i.id]).length,B=budget(),b=S.bud;
+  const col=B.left<0?'var(--terra)':B.left<80?'var(--sun)':'var(--ok)';
+  let h=`<div class="card"><h2>🧳 Gepackt</h2><div class="bar"><i style="width:${Math.round(done/items.length*100)}%"></i></div><div class="muted" style="margin-top:6px">${done} von ${items.length}</div></div>
+  <div class="card"><h2>⚖️ 3,5-t-Check</h2><div style="font-size:1.6rem;font-weight:800;color:${col}">${B.left>=0?'noch '+num(B.left)+' kg frei':num(-B.left)+' kg zu viel!'}</div>
+  <div class="muted">Restzuladung ${b.base} kg minus 4 Personen, Räder samt Träger, Wasser und die Liste (${num(B.kg,1)} kg).</div>
+  <details><summary class="muted" style="margin-top:6px">Werte anpassen</summary>
+  <div class="row"><div><label>Restzuladung kg</label><input type="number" data-bud="base" value="${b.base}"></div><div><label>kg pro Person</label><input type="number" data-bud="pw" value="${b.pw}"></div></div>
+  <div class="row"><div><label>Räder + Träger kg</label><input type="number" data-bud="bikes" value="${b.bikes}"></div><div><label>Frischwasser l</label><input type="number" data-bud="water" value="${b.water}"></div></div>
+  <p class="muted">In Notion steht noch offen, ob 719 oder 759 kg stimmt, bitte beim Händler klären. Die kg-Werte der Liste sind grobe Schätzungen: nachwiegen!</p></details></div>`;
+  const cats=[...Object.keys(PACK),'Eigene'];
+  for(const cat of cats){const list=items.filter(i=>i.cat===cat);if(!list.length&&cat==='Eigene')continue;
+    h+=`<div class="card"><h2>${esc(cat)}</h2>`+list.map(i=>`<label class="item ${S.packed[i.id]?'chk':''}" style="color:var(--ink);margin:0"><input type="checkbox" data-pk="${esc(i.id)}" ${S.packed[i.id]?'checked':''}><span>${esc(i.t)}</span><span class="kg">${i.kg?num(i.kg,1)+' kg':''}${i.custom!==undefined?` <button class="btn alt sm" data-act="delcustom" data-v="${i.custom}">✕</button>`:''}</span></label>`).join('')+`</div>`}
+  h+=`<div class="card"><h2>➕ Eigenes dazu</h2><div class="row"><input id="ct" placeholder="Was?"><input id="ck" type="number" inputmode="decimal" placeholder="kg"></div><p><button class="btn" data-act="addcustom">Hinzufügen</button> <button class="btn alt" data-act="resetpack">Alles abhaken zurücksetzen</button></p></div>`;
+  return h}
+
+/* ====== Quest ====== */
+function questPts(p){return QUESTS.reduce((s,q)=>s+((S.quest[q[0]]||[]).includes(p)?q[3]:0),0)}
+function questStats(){const done=QUESTS.filter(q=>(S.quest[q[0]]||[]).length).length;return {done,pct:Math.round(done/QUESTS.length*100)}}
+function questView(){
+  const pts=S.people.map(p=>[p,questPts(p)]),max=Math.max(...pts.map(x=>x[1]));
+  const cats=['Alle',...new Set(QUESTS.map(q=>q[4]))];
+  let h=`<div class="card"><h2>🏆 Wer ist Gargano-Champion?</h2><div class="lb">`+pts.map(([p,n])=>`<div class="${n===max&&n>0?'first':''}">${n===max&&n>0?'👑 ':''}<b>${n}</b><small class="muted">${esc(p)}</small></div>`).join('')+`</div></div>
+  <div style="margin-bottom:8px">`+cats.map(c=>`<button class="chip ${S.qcat===c?'on':''}" data-act="qcat" data-v="${c}">${c}</button>`).join('')+`</div>`;
+  for(const q of QUESTS){if(S.qcat!=='Alle'&&q[4]!==S.qcat)continue;const who=S.quest[q[0]]||[];
+    h+=`<div class="card quest ${who.length?'done':''}"><div class="em">${q[1]}</div><div style="flex:1"><span class="pts">${q[3]} P</span><b>${esc(q[2])}</b><div style="margin-top:4px">`+S.people.map(p=>`<button class="chip ${who.includes(p)?'on':''}" data-act="qt" data-q="${q[0]}" data-v="${esc(p)}">${esc(p)}</button>`).join('')+`</div></div></div>`}
+  return h}
+
+/* ====== Bordbuch ====== */
+function logView(){
+  const today=new Date().toISOString().slice(0,10);
+  let h=`<div class="card"><h2>📓 Neuer Eintrag</h2>
+   <div class="row"><div><label>Datum</label><input type="date" id="ld" value="${today}"></div><div><label>km heute</label><input type="number" id="lk" inputmode="numeric"></div></div>
+   <label>Ort / Stellplatz</label><input id="lo" placeholder="z. B. Spiaggia Lunga">
+   <label>Wetter</label><div>`+WEATHER.map((w,i)=>`<button class="chip ${i===0?'on':''}" data-act="pickw" data-v="${w}">${w}</button>`).join('')+`</div>
+   <label>Stimmung</label><div>`+MOODS.map((w,i)=>`<button class="chip ${i===3?'on':''}" data-act="pickm" data-v="${w}">${w}</button>`).join('')+`</div>`
+   +S.people.map((p,i)=>`<label>Ein Satz von ${esc(p)}</label><input data-lp="${i}">`).join('')
+   +`<p><button class="btn" data-act="addlog">Speichern</button></p></div>`;
+  const list=[...S.log].sort((a,b)=>b.d.localeCompare(a.d));
+  if(!list.length)h+=`<div class="muted">Noch nichts drin. Das analoge Bordbuch bleibt das schöne, das hier ist fürs Praktische.</div>`;
+  list.forEach(e=>{h+=`<div class="card"><b>${fmtD(e.d)} ${e.w} ${e.m}</b> · ${esc(e.o||'–')}${e.k?` · ${e.k} km`:''}`
+    +e.s.filter(x=>x[1]).map(x=>`<div class="muted"><b>${esc(x[0])}:</b> ${esc(x[1])}</div>`).join('')
+    +`<p><button class="btn alt sm" data-act="copylog" data-v="${e.id}">Text kopieren (Notion)</button> <button class="btn alt sm" data-act="dellog" data-v="${e.id}">Löschen</button></p></div>`});
+  if(list.length)h+=`<p><button class="btn alt" data-act="copyall">Alles als Text kopieren</button></p>`;
+  return h}
+let lw='☀️',lm='😄';
+function logText(e){return `### ${fmtD(e.d)} ${e.w} ${e.m} · ${e.o||'–'}${e.k?' · '+e.k+' km':''}\n`+e.s.filter(x=>x[1]).map(x=>`- ${x[0]}: ${x[1]}`).join('\n')}
+
+/* ====== Ciao ====== */
+let flipped=false,cur=null;
+function pickCard(){const idx=PHRASES.map((_,i)=>i).filter(i=>i!==cur);
+  const w=idx.map(i=>{const b=S.cards[i]||0;return Math.pow(0.4,b)});const sum=w.reduce((a,b)=>a+b,0);let r=Math.random()*sum;
+  for(let k=0;k<idx.length;k++){r-=w[k];if(r<=0)return idx[k]}return idx[0]}
+function ciaoView(){if(cur===null)cur=pickCard();const p=PHRASES[cur];
+  const known=PHRASES.filter((_,i)=>(S.cards[i]||0)>=2).length;
+  return `<div class="card"><h2>🇮🇹 Karteikarten</h2><div class="bar"><i style="width:${Math.round(known/PHRASES.length*100)}%"></i></div><div class="muted" style="margin-top:6px">${known} von ${PHRASES.length} sicher gekonnt</div></div>
+  <div class="flash" data-act="flip"><div class="face ${flipped?'back':''}">${flipped?`<div class="big">${esc(p[1])}</div>`:`<div class="big">${esc(p[0])}</div><div style="opacity:.8;font-size:.85rem">Tippen zum Umdrehen</div>`}</div></div>
+  <div class="row" style="margin-top:10px"><button class="btn alt" data-act="speak" data-v="${esc(p[0])}">🔊 Anhören</button><button class="btn alt" data-act="nope">🔁 Nochmal</button><button class="btn" data-act="yep">✅ Kann ich</button></div>
+  <p class="muted">Die Sätze sind auf Camping, Fischhändler und Strand zugeschnitten. Wer sie sicher kann, darf in der Quest „Drei Sätze auf Italienisch“ abhaken.</p>`}
+
+/* ====== Render ====== */
+function render(){
+  $('#tabs').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-act="tab" data-v="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join('');
+  const v={start:startView,route:routeView,pack:packView,quest:questView,log:logView,ciao:ciaoView}[S.tab]();
+  $('#view').innerHTML=v;
+  if(S.tab==='start')startTick();
+  if(S.tab==='route')$('#calc-out').innerHTML=calcOut();
+}
+function setTab(t){S.tab=t;save();render();window.scrollTo(0,0)}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,v=el.dataset.v;
+  switch(a){
+   case'tab':setTab(v);break;
+   case'trip':S.trip=v;save();render();break;
+   case'dir':S.dir=v;save();render();break;
+   case'qcat':S.qcat=v;save();render();break;
+   case'qt':{const id=el.dataset.q,l=S.quest[id]||[];S.quest[id]=l.includes(v)?l.filter(x=>x!==v):[...l,v];save();const y=window.scrollY;render();window.scrollTo(0,y);break}
+   case'dice':{const open=QUESTS.filter(q=>!(S.quest[q[0]]||[]).length);const dd=$('#dd');dd.classList.remove('rolling');void dd.offsetWidth;dd.classList.add('rolling');
+     const q=open[Math.floor(Math.random()*open.length)];setTimeout(()=>{$('#dice').innerHTML=q?`<div style="font-size:1.1rem">${q[1]} <b>${esc(q[2])}</b> <span class="pts">${q[3]} P</span></div>`:'Alle Quests geschafft, ihr Legenden! 🏆'},500);break}
+   case'speak':if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(v);u.lang='it-IT';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}break;
+   case'flip':flipped=!flipped;render();break;
+   case'yep':S.cards[cur]=Math.min(3,(S.cards[cur]||0)+1);save();cur=pickCard();flipped=false;render();break;
+   case'nope':S.cards[cur]=0;save();cur=pickCard();flipped=false;render();break;
+   case'addcustom':{const t=$('#ct').value.trim();if(!t)return;S.custom.push({t,kg:parseFloat($('#ck').value)||0});save();render();break}
+   case'delcustom':S.custom.splice(+v,1);save();render();break;
+   case'resetpack':S.packed={};save();render();break;
+   case'pickw':lw=v;el.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===el));break;
+   case'pickm':lm=v;el.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===el));break;
+   case'addlog':{const s=S.people.map((p,i)=>[p,(document.querySelector(`[data-lp="${i}"]`).value||'').trim()]);
+     S.log.push({id:Date.now(),d:$('#ld').value,k:parseInt($('#lk').value)||0,o:$('#lo').value.trim(),w:lw,m:lm,s});save();render();break}
+   case'dellog':S.log=S.log.filter(x=>String(x.id)!==v);save();render();break;
+   case'copylog':copy(logText(S.log.find(x=>String(x.id)===v)));break;
+   case'copyall':copy([...S.log].sort((a,b)=>a.d.localeCompare(b.d)).map(logText).join('\n\n'));break;
+   case'settings':openSettings();break;
+  }
+});
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Kopiert, ab nach Notion!')).catch(()=>{prompt('Text kopieren:',t)})}
+function toast(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;z-index:20';document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.pk){S.packed[t.dataset.pk]=t.checked;save();const y=window.scrollY;render();window.scrollTo(0,y)}
+  else if(t.dataset.bud){S.bud[t.dataset.bud]=parseFloat(t.value)||0;save();const y=window.scrollY;render();window.scrollTo(0,y)}
+  else if(t.dataset.bind==='city'){S.city=t.value;save();render()}
+  else if(t.dataset.calcb){S.calc[t.dataset.calcb]=t.checked;save();$('#calc-out').innerHTML=calcOut()}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.calc){S.calc[t.dataset.calc]=parseFloat(t.value)||0;save();$('#calc-out').innerHTML=calcOut()}});
+
+function openSettings(){const d=$('#dlg');
+  d.innerHTML=`<h2 style="margin-top:0">Einstellungen</h2><label>Namen (Komma getrennt, max. 6)</label><input id="sp" value="${esc(S.people.join(', '))}">
+  <p class="muted">Daten liegen nur auf diesem Gerät (kein Login). Zum Mitnehmen aufs andere Handy später: Firebase wie in der alten App.</p>
+  <div class="row"><button class="btn alt" id="sx">Abbrechen</button><button class="btn" id="so">Speichern</button></div>
+  <p><button class="btn alt sm" id="sr">Alles zurücksetzen</button></p>`;
+  d.showModal();
+  $('#sx').onclick=()=>d.close();
+  $('#so').onclick=()=>{const n=$('#sp').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,6);if(n.length){S.people=n;save();render()}d.close()};
+  $('#sr').onclick=()=>{if(confirm('Wirklich alle Daten löschen?')){localStorage.removeItem('g27');load();render();d.close()}};
+}
+render();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
