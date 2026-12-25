@@ -141,13 +141,14 @@ const QUESTS=[
 ];
 
 const PACK={
- 'Dokumente':[['Ausweise / Pässe',0],['Krankenkarte (EHIC)',0],['Führerschein',0],['Zulassung & Versicherungsnachweis',0],['Telepass-Gerät',0],['Campingplatz-Buchung',0],['Bargeld (Fischhändler!)',0]],
- 'Camper-Technik':[['CEE-Kabel 25 m',3.5],['Adapter-Set Strom Italien',0.5],['Auffahrkeile',2],['Wasserschlauch + Adapter',2],['Gasflasche (Los-Fahr-Paket) prüfen',10],['Warnweste, Warndreieck, Verbandkasten',3],['Starthilfekabel',2],['Mini-Werkzeug, Tape, Kabelbinder',3.5],['Kopflampe / Taschenlampe',0.3]],
- 'Küche':[['Espressokocher',0.5],['Töpfe & Pfanne',3],['Geschirr & Besteck (4)',3],['Öl, Salz, Gewürze',2],['Grillplatte',4],['Spülset, Küchentücher',1.5]],
- 'Strand':[['Handtücher',2.5],['Sonnencreme',1],['Sonnenbrillen',0.3],['Badesachen',1],['Sonnensegel / Strandmuschel',5],['Schnorchel-Sets',2],['Boule / Strandspiele',2],['Kühltasche',3]],
- 'Räder':[['Helme',2.5],['Schloss',2],['Pumpe & Flickzeug',1.5],['Trinkflaschen',1],['Radkleidung',2]],
- 'Camp-Komfort':[['Campingstühle (4)',10],['Tisch',4],['Outdoor-Teppich',3],['Lichterkette',0.3],['Kartenspiele',0.5],['Bordbuch, Stift, Klebestift',0.8],['Bücher / E-Reader',0.5]],
- 'Kleidung & Hygiene':[['Kleidung (4 Taschen)',24],['Regenjacken',2],['Bettwäsche',6],['Hygiene & Reiseapotheke',3],['Mückenschutz, Zeckenzange',0.5]]
+ 'Dokumente & Geld':[['Ausweise & Versicherungskarten',0],['Führerschein',0],['Zulassung & Versicherungsnachweis',0],['EC-/Kreditkarte + Bargeld (Fischhändler!)',0],['Buchungsbestätigungen (Camping, Fähren)',0],['Telepass-Gerät',0],['Notfallnummern & Adressen',0]],
+ 'Camper-Technik':[['CEE-Kabel 25 m',3.5],['Adapter-Set Strom Italien',0.5],['Verlängerungskabel',2],['Auffahrkeile',2],['Wasserschlauch + Adapter',2],['Gasflasche (Los-Fahr-Paket) prüfen',10],['Warnweste, Warndreieck, Verbandkasten',3],['Starthilfekabel',2],['Reparaturset: Tape, Kabelbinder, Multitool',3.5],['Besen',0.5]],
+ 'Küche & Essen':[['Espressokocher',0.5],['Töpfe, Pfanne, Schneidebrett',3.5],['Teller, Becher, Besteck (4)',3],['Messer, Dosenöffner',0.5],['Grillplatte / Grill + Zubehör',4],['Spülset, Spülwanne, Küchentücher',2],['Öl, Salz, Gewürze, Kaffee',2.5],['Zip-Beutel, Frischhaltefolie, Müllbeutel',0.5]],
+ 'Strand & Wasser':[['Badehandtücher & Strandmatten',3],['Sonnencreme & After Sun',1],['Sonnenbrillen, Sonnenhüte',0.6],['Badesachen',1],['Sonnensegel / Strandmuschel',5],['Schwimm- & Taucherbrillen',0.5],['Kite-Zubehör (Neos, Trapeze, Bars)',8],['Volleyball + Netz',1.5],['Kühltasche',3]],
+ 'Räder & Sport':[['Helme, Radbrillen, Handschuhe',3],['Schlösser',2],['Werkzeug, Luftpumpe, Ersatzschläuche',2.5],['Trinkflaschen',1],['Radkleidung, Lycra-Shirts',2]],
+ 'Camp-Komfort':[['Campingstühle (4) & Tisch',14],['Outdoor-Teppich',3],['Hängematten',2.5],['Campinglampen / Stirnlampen',1],['Wäscheleine + Klammern',0.3],['Karten- & Brettspiele',1],['Bordbuch, Stift, Klebestift',0.8],['Bücher / E-Reader',0.5],['Zelt (nur falls die Jungs draußen schlafen)',8]],
+ 'Technik':[['Handys, Powerbank',1],['Kamera + Karten + Akkus',1.5],['Ladegeräte für alles',1.5],['Kopfhörer',0.2]],
+ 'Kleidung & Hygiene':[['Kleidung (4 Taschen)',24],['Sportkleidung',3],['Flip-Flops & feste Schuhe',3],['Leichte Jacken / Regenjacken',3],['Bettwäsche, Schlafsäcke, Kissen',8],['Kulturbeutel & Duschzeug',3],['Reiseapotheke, Pflaster, Blasenpflaster',2],['Allergie-Notfallset (Bienen!)',0.3],['Insektenspray, Zeckenzange',0.5]]
 };
 
 const PHRASES=[
@@ -170,6 +171,7 @@ const MOODS=['😩','😐','🙂','😄','🤩'];
 const DEF={people:['Alex','Christine','Jonas','Niklas'],trip:'pfingsten',tab:'start',quest:{},qcat:'Alle',packed:{},custom:[],cards:{},log:[],
  dir:'hin',city:'bologna',
  calc:{km:1170,l100:11,pDE:1.75,pAT:1.65,pIT:1.85,brenner:12,vignette:12.4,itToll:70,classF:1.3,tele:10,round:true},
+ infos:[['🍕','Pizza kaufen am Umbra Mare',''],['🐟','Fischhändler 1 bei Orto Frutta','8:30–9:30 (Pfingsten & Sommer)'],['🐟','Fischhändler 2','Nur Bargeld 💸'],['🍑','Orto Frutta','Öffnungszeiten 9–14 und 15–20 Uhr']],
  bud:{base:719,pw:75,bikes:70,water:40}};
 let S;
 function load(){let raw=null;try{raw=JSON.parse(localStorage.getItem('g27'))}catch(e){}
@@ -202,6 +204,7 @@ function startView(){
   else h+=`<div class="warn">📅 ${esc(T.t.note)}</div>`;
   h+=`<div class="card"><h2>🎲 Was machen wir heute?</h2><div id="dice" class="muted">Würfel drücken, wir losen eine offene Quest.</div><p><button class="btn" data-act="dice"><span class="dice" id="dd">🎲</span> Würfeln</button></p></div>
   <div class="card"><h2>🇮🇹 Wort des Tages</h2><div style="font-size:1.25rem;font-weight:700">${esc(ph[0])}</div><div class="muted">${esc(ph[1])}</div><p><button class="btn alt sm" data-act="speak" data-v="${esc(ph[0])}">🔊 Anhören</button> <button class="btn alt sm" data-act="tab" data-v="ciao">Karten üben</button></p></div>`;
+  h+=`<div class="card"><h2>📍 Gargano-Wissen</h2>`+S.infos.map((x,i)=>`<div class="item"><span>${esc(x[0])} <b>${esc(x[1])}</b>${x[2]?`<div class="muted">${esc(x[2])}</div>`:''}</span><span class="kg"><button class="btn alt sm" data-act="delinfo" data-v="${i}">✕</button></span></div>`).join('')+`<div class="row" style="margin-top:8px"><input id="it" placeholder="Neuer Tipp"><input id="id" placeholder="Details (optional)"></div><p><button class="btn alt sm" data-act="addinfo">➕ Tipp speichern</button></p></div>`;
   const q=questStats();
   h+=`<div class="card"><h2>🏆 Familien-Quest</h2><div class="bar"><i style="width:${q.pct}%"></i></div><div class="muted" style="margin-top:6px">${q.done} von ${QUESTS.length} Quests von mindestens einem geschafft</div></div>
   <div class="card"><h2>🚐 Camper-Stand</h2><div class="muted">Pössl Summit Shine 600 · Auslieferung ab 25.01.2027. Bis dahin: planen, packen, Italienisch lernen.</div></div>`;
@@ -243,11 +246,11 @@ function calcInputs(){const c=S.calc;
    <div class="row">${f('itToll','Italien-Maut Klasse A €/Richtung','1')}${f('classF','Faktor Klasse B','0.05')}</div>
    ${f('tele','Telepass-Gebühr gesamt €','1')}
    <label><input type="checkbox" style="width:auto" data-calcb="round" ${c.round?'checked':''}> Hin und zurück</label>
-   <p class="muted">Alles Schätzwerte: Preise stammen aus der alten App von 2025 bzw. sind Annahmen (Vignette dort 9,90 €, wirkt veraltet). Wohnmobil zählt in Italien vermutlich als Klasse B, Telepass Grab&amp;Go nimmt 1 €/Tag, max. 10 €/Monat.</p></details>`}
+   <p class="muted">Im Sommer (über 10 Tage) rechnet die App zwei Vignetten. Alles Schätzwerte: Preise stammen aus der alten App von 2025 bzw. sind Annahmen (Vignette dort 9,90 €, wirkt veraltet). Wohnmobil zählt in Italien vermutlich als Klasse B, Telepass Grab&amp;Go nimmt 1 €/Tag, max. 10 €/Monat.</p></details>`}
 function calcOut(){const c=S.calc,n=c.round?2:1,km=c.km*n,l=km*c.l100/100;
   // Aufteilung grob: 1/6 DE, 1/6 AT, 2/3 IT
   const fuel=l*(c.pDE/6+c.pAT/6+c.pIT*4/6);
-  const toll=c.brenner*n+c.vignette+c.itToll*c.classF*n+c.tele;
+  const vig=c.vignette*(S.trip==='sommer'?2:1);const toll=c.brenner*n+vig+c.itToll*c.classF*n+c.tele;
   const tot=fuel+toll;
   return `<div class="row"><div class="lb"><div><b>${eur(tot)}</b><small class="muted">gesamt</small></div></div><div class="lb"><div><b>${eur(tot/4)}</b><small class="muted">pro Person (4)</small></div></div></div>
   <div class="muted" style="margin-top:6px">${num(km)} km · ca. ${num(l)} l Diesel (${eur(fuel)}) · Maut &amp; Gebühren ${eur(toll)}</div>`}
@@ -351,6 +354,8 @@ document.addEventListener('click',e=>{
    case'dellog':S.log=S.log.filter(x=>String(x.id)!==v);save();render();break;
    case'copylog':copy(logText(S.log.find(x=>String(x.id)===v)));break;
    case'copyall':copy([...S.log].sort((a,b)=>a.d.localeCompare(b.d)).map(logText).join('\n\n'));break;
+   case'addinfo':{const t=$('#it').value.trim();if(!t)return;S.infos.push(['📌',t,$('#id').value.trim()]);save();render();break}
+   case'delinfo':S.infos.splice(+v,1);save();render();break;
    case'settings':openSettings();break;
   }
 });
