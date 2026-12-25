@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Gargano 2027</title>
+<meta name="claude:search" content="Handy-App für den Familien-Campingurlaub mit dem Wohnmobil an den Gargano in Süditalien: Countdown, Etappen und Fahrtkosten, Packliste mit 3,5-Tonnen-Check, Urlaubs-Quests mit Punkten, Bordbuch und Italienisch-Karteikarten. Hell in Sand- und Meerfarben, für das Smartphone gebaut.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <style>
@@ -353,7 +354,7 @@ document.addEventListener('click',e=>{
    case'settings':openSettings();break;
   }
 });
-function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Kopiert, ab nach Notion!')).catch(()=>{prompt('Text kopieren:',t)})}
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Kopiert, ab nach Notion!')).catch(()=>{const d=$('#dlg');d.innerHTML='<h2 style="margin-top:0">Text kopieren</h2><textarea id="cp" style="min-height:160px">'+esc(t)+'</textarea><p><button class="btn" id="cpx">Fertig</button></p>';d.showModal();$('#cp').select();$('#cpx').onclick=()=>d.close()})}
 function toast(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;z-index:20';document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
 document.addEventListener('change',e=>{
   const t=e.target;
@@ -372,7 +373,7 @@ function openSettings(){const d=$('#dlg');
   d.showModal();
   $('#sx').onclick=()=>d.close();
   $('#so').onclick=()=>{const n=$('#sp').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,6);if(n.length){S.people=n;save();render()}d.close()};
-  $('#sr').onclick=()=>{if(confirm('Wirklich alle Daten löschen?')){localStorage.removeItem('g27');load();render();d.close()}};
+  let armed=false;$('#sr').onclick=()=>{if(!armed){armed=true;$('#sr').textContent='Wirklich? Nochmal tippen';return}try{localStorage.removeItem('g27')}catch(e){}load();render();d.close()};
 }
 render();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
