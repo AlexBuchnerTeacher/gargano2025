@@ -164,6 +164,13 @@ const PHRASES=[
  ['Una margherita e una diavola, per favore.','Eine Margherita und eine Diavola, bitte.'],['Che bello!','Wie schön!'],['Arrivederci e a presto!','Auf Wiedersehen und bis bald!']
 ];
 
+const RIDES=[
+ ['🏔️','Königsetappe','120 km · 2.131 Hm · 6,2 h','Vieste → Foresta Umbra → Monte Sant’Angelo → Mattinata → Küstenstraße Pugnochiuso → Vieste. Höchster Punkt ca. 820 m. (Alex, 27.08.2026)'],
+ ['🌲','Foresta Umbra','42–63 km · 830–1.310 Hm · 2,1–3,8 h','Anstieg ab Vieste bis ca. 820 m. Kurzvariante 42 km hin und zurück auf derselben Straße, Langvariante mit Peschici.'],
+ ['🏘️','Peschici & Vico del Gargano','62–82 km · 1.020–1.540 Hm · 3,2–4,4 h','Vieste → Peschici → Vico del Gargano → zurück, auch mit Foresta Umbra kombinierbar (Alex, 2025 und 2026).'],
+ ['🌊','Südküste Richtung Pugnochiuso','58–70 km · 975–1.240 Hm · 3–3,7 h','Küstenstraße Richtung Baia delle Zagare, höchster Punkt nur ca. 360–625 m: am wenigsten steil, gut für den entspannteren Tag.'],
+ ['⚓','Kurze Küstenrunde Peschici','33 km · 612 Hm','Höchster Punkt ca. 295 m, guter Einsteiger- oder Familientag.']
+];
 const WEATHER=['☀️','⛅','☁️','🌧️','⛈️','🌬️'];
 const MOODS=['😩','😐','🙂','😄','🤩'];
 
@@ -235,6 +242,7 @@ function routeView(){
    <div style="margin-top:8px">${st}</div>
    <div class="muted">Rechnung mit 80 km/h Schnitt, Entfernungen ca. – bitte vor der Abfahrt im Navi prüfen. Die alte App fuhr noch eine Nachtfahrt in einem Rutsch; mit 3,5 t und zwei Fahrern geht das, mit uns wäre es zäh.</div></div>
   <div class="card"><h2>⛽ Fahrtkosten</h2><div id="calc-out"></div>${calcInputs()}</div>
+  <div class="card"><h2>🚴 Radtouren ab Vieste</h2><div class="muted" style="margin-bottom:6px">Aus Alex' Garmin (Rennrad, Gargano 2025 und 2026). Orte aus GPS abgeleitet, Kennzahlen von Garmin. Alle Fahrten starteten zwischen 6 und 7 Uhr wegen der Hitze (bis ca. 40 °C).</div>`+RIDES.map(r=>`<div class="item" style="align-items:flex-start"><span style="font-size:1.5rem">${r[0]}</span><span><b>${esc(r[1])}</b><div class="muted">${esc(r[2])}</div><div style="font-size:.88rem">${esc(r[3])}</div></span></div>`).join('')+`</div>
   <div class="card"><h2>Orte unterwegs</h2>${stops}</div>`;
 }
 function calcInputs(){const c=S.calc;
