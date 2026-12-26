@@ -188,7 +188,8 @@ const TV={T5:'61 km, 2025',T4:'70 km, größere Schleife, 2026',T1:'120 km, 2026
 const TOWNS=[['Spiaggia Lunga',41.9185,16.1148,1],['Vieste',41.8820,16.1775],['Peschici',41.9450,16.0130],['Rodi Garganico',41.9265,15.8780],['Vico del Gargano',41.8885,15.9615],['Foresta Umbra',41.8180,16.0000],['Monte Sant’Angelo',41.7088,15.9625],['Mattinata',41.7100,16.0600],['Pugnochiuso',41.8030,16.1950]];
 // Küstenlinie grob aus Natural Earth 10m (gemeinfrei), Land liegt südlich/westlich
 const COAST=[[15.612,41.928],[15.774,41.921],[16.026,41.945],[16.112,41.928],[16.141,41.919],[16.162,41.892],[16.18,41.892],[16.177,41.877],[16.184,41.859],[16.191,41.822],[16.195,41.808],[16.191,41.791],[16.184,41.779],[16.166,41.764],[16.144,41.749],[16.126,41.742],[16.108,41.737],[16.09,41.725],[16.062,41.702],[16.029,41.68],[15.925,41.641],[15.9,41.614],[15.892,41.577],[15.896,41.536]];
-const GARMIN_IDS={};
+const GARMIN_IDS={T1:'24136392026',T2:'20129353728',T3:'20159520947',T4:'24070476827',T5:'20181388877',T6:'24032656260',T7:'24119993624',T8:'24232675836'};
+const TREC={blitz:'6 Fahrten (2024, 2025, 2026) · Rekord: 2:57 h am 26.08.2025, Ø 20,6 km/h',sant:'2 Fahrten (2025, 2026) · Rekord: 6:13 h am 27.08.2026, Ø 19,3 km/h',fruh:'5 Fahrten (2025, 2026) · Rekord große Runde: 4:24 h am 21.08.2025, kurze Runde: 3:18 h am 19.08.2025',kueste:'2 Fahrten (2025, 2026) · Rekord: 3:13 h am 24.08.2025 (66 km), Ø 20,4 km/h',umbra:'8 Fahrten (2024, 2025, 2026) · Rekord: 1:50 h am 09.06.2025 (40 km), Ø 21,9 km/h'};
 function gpx(t,name){return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Gargano 2027" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>'+esc(name)+'</name><trkseg>\n'+t.pts.map(p=>`<trkpt lat="${p[0]}" lon="${p[1]}"></trkpt>`).join('\n')+'\n</trkseg></trk></gpx>'}
 function tmain(g){return TOURS.find(x=>x.id===g.v[0])}
 function mapSvg(sg,sv){
@@ -224,9 +225,9 @@ function tourenView(){
     if(G.v.length>1)h+=`<div class="seg">`+G.v.map(v=>`<button class="${v===sv?'on':''}" data-act="tv" data-v="${v}">${esc(TV[v])}</button>`).join('')+`</div>`;
     else h+=`<div class="muted">${esc(TV[sv])}</div>`;
     h+=`<div class="lb" style="margin-top:8px"><div><b>${t.km.toLocaleString('de-DE',{maximumFractionDigits:1})}</b><small class="muted">km</small></div><div><b>${num(t.hm)}</b><small class="muted">Hm</small></div><div><b>${t.time}</b><small class="muted">Std.</small></div><div><b>${num(t.km/hrs,1)}</b><small class="muted">km/h</small></div></div>
-    <div class="muted" style="margin-top:6px">Höchster Punkt ${num(t.max)} m · aufgezeichnet am ${fmtD(t.date)}, Start ${t.start} Uhr (Hitze!)</div>
+    <div style="margin-top:8px;font-size:.9rem">🏁 ${esc(TREC[sg])}</div><div class="muted" style="margin-top:6px">Höchster Punkt ${num(t.max)} m · aufgezeichnet am ${fmtD(t.date)}, Start ${t.start} Uhr (Hitze!)</div>
     <p style="margin-bottom:0">`+(GARMIN_IDS[sv]?`<a class="btn sm" style="text-decoration:none;display:inline-block" href="https://connect.garmin.com/modern/activity/${GARMIN_IDS[sv]}" target="_blank" rel="noopener">In Garmin Connect öffnen</a> `:`<a class="btn sm" style="text-decoration:none;display:inline-block" href="https://connect.garmin.com/modern/courses" target="_blank" rel="noopener">Garmin Connect öffnen</a> `)+`<button class="btn alt sm" data-act="gpx" data-v="${sv}">GPX kopieren</button> <button class="btn alt sm" data-act="tg" data-v="">Alle zeigen</button></p></div>`}
-  h+=`<div class="muted" style="padding:0 4px 8px">Strecken aus Garmin, stark vereinfacht. Küstenlinie grob aus Natural Earth (gemeinfrei). Ortsnamen aus GPS abgeleitet. Gestrichelt: die zweite Variante einer Runde.</div>`;
+  h+=`<div class="muted" style="padding:0 4px 8px">Strecken aus Garmin, stark vereinfacht. Fahrten und Rekorde: Zuordnung teils nur grob (Variante, Gravel/MTB, Pausen). Küstenlinie grob aus Natural Earth (gemeinfrei). Ortsnamen aus GPS abgeleitet. Gestrichelt: die zweite Variante einer Runde.</div>`;
   return h}
 const WEATHER=['☀️','⛅','☁️','🌧️','⛈️','🌬️'];
 const MOODS=['😩','😐','🙂','😄','🤩'];
